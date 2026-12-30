@@ -603,6 +603,7 @@ export function App() {
     if (autoStartedRef.current || userStoppedCameraRef.current) return;
     autoStartedRef.current = true;
     void startCamera();
+    return () => { autoStartedRef.current = false; };
   }, [startCamera]);
 
   // Auto-load required Hand sensor immediately once camera is ready
